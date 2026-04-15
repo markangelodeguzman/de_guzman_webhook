@@ -3,16 +3,22 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class WebhookController extends Controller
 {
     public function handle(Request $request)
     {
-        $data = json_encode($request->all());
+        // Capture all incoming data
+        $data = json_encode($request->all(), JSON_PRETTY_PRINT);
 
-        file_put_contents(storage_path('logs/webhook.txt'), $data . PHP_EOL, FILE_APPEND);
+        // Save to the log file 
+        file_put_contents(
+            storage_path('logs/webhook.txt'),
+            $data . PHP_EOL,
+            FILE_APPEND
+        );
 
+        // Return the success message [cite: 5]
         return response()->json(['message' => 'Success']);
     }
 }
